@@ -47,9 +47,17 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq libssl-dev
           OQS_PREFIX=/tmp/oqs sh tools/run_harness.sh > /tmp/harness-output.txt
           grep -q "RESULT checks=43 fails=0 ALL PASS" /tmp/harness-output.txt
+          # Digests are compared separately, including the sig_sha256 /
+          # ct_sha256 values on BENCH lines, so excluding BENCH lines
+          # below does not drop any digest from the comparison.
           grep -o 'sha256=[a-f0-9]*' evidence/harness-output.txt > /tmp/digests-recorded.txt
           grep -o 'sha256=[a-f0-9]*' /tmp/harness-output.txt > /tmp/digests-rerun.txt
           diff -u /tmp/digests-recorded.txt /tmp/digests-rerun.txt
-          grep -v '^BENCH' evidence/harness-output.txt > /tmp/nonbench-recorded.txt
-          grep -v '^BENCH' /tmp/harness-output.txt > /tmp/nonbench-rerun.txt
-          diff -u /tmp/nonbench-recorded.txt /tmp/nonbench-rerun.txt
+          # Exclude environment-/timing-dependent lines from the exact
+          # diff: BENCH lines carry per-run timings, and the
+          # openssl_version= line reports the local OpenSSL build
+          # (recorded: OpenSSL 3.0.13; CI runners ship a newer OpenSSL).
+          # Every remaining line must match the recorded output exactly.
+          grep -v -E '^(BENCH|openssl_version=)' evidence/harness-output.txt > /tmp/stable-recorded.txt
+          grep -v -E '^(BENCH|openssl_version=)' /tmp/harness-output.txt > /tmp/stable-rerun.txt
+          diff -u /tmp/stable-recorded.txt /tmp/stable-rerun.txt
