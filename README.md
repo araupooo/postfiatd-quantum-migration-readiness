@@ -38,3 +38,10 @@ OQS_PREFIX=<liboqs-0.16.0-install> sh tools/run_harness.sh
 ```
 Inventory: Python 3 standard library only. Harness: C11, liboqs 0.16.0,
 OpenSSL libcrypto (Ed25519/X25519 classical components).
+
+CI (`.github/workflows/ci.yml`) reruns the harness and diffs it against
+`evidence/harness-output.txt`, excluding the environment-/timing-dependent
+lines: `BENCH` lines (per-run timings) and the `openssl_version=` line
+(recorded under OpenSSL 3.0.13; other machines ship a different OpenSSL).
+All SHA-256 digests — including those on `BENCH` lines — are extracted and
+compared separately, and every remaining line must match exactly.
