@@ -1,0 +1,55 @@
+liboqs_version=0.16.0
+openssl_version=OpenSSL 3.0.13 30 Jan 2024
+deterministic_rng=xorshift64star seed=0x243F6A8885A308D3
+BENCH sig ML-DSA-44    pk=1312 sk=2560 sig=2420 iters=200 keygen_us=27.4 sign_us=93.6 verify_us=30.7 sig_sha256=f58a211624022a0f310467fac68ff2d56a1885ad9dd46ab3c05de5954b0ea66d
+CHECK ML-DSA-44                                            PASS
+CHECK ML-DSA-44 tampered-signature rejected                PASS
+CHECK ML-DSA-44 wrong-key rejected                         PASS
+CHECK ML-DSA-44 tampered-message rejected                  PASS
+CHECK ML-DSA-44 truncated-signature rejected               PASS
+CHECK ML-DSA-44 zero-signature rejected                    PASS
+BENCH sig ML-DSA-65    pk=1952 sk=4032 sig=3309 iters=200 keygen_us=51.0 sign_us=146.2 verify_us=48.9 sig_sha256=33a6095d2dbd33367da1e4508aa4f71fd46bf6a31a06b77f57f7e6f648ed5364
+CHECK ML-DSA-65                                            PASS
+CHECK ML-DSA-65 tampered-signature rejected                PASS
+CHECK ML-DSA-65 wrong-key rejected                         PASS
+CHECK ML-DSA-65 tampered-message rejected                  PASS
+CHECK ML-DSA-65 truncated-signature rejected               PASS
+CHECK ML-DSA-65 zero-signature rejected                    PASS
+BENCH sig ML-DSA-87    pk=2592 sk=4896 sig=4627 iters=100 keygen_us=71.6 sign_us=192.2 verify_us=71.0 sig_sha256=5174e579b70efc3da304d17af353b8425e1ea20e7454ad7b12ea8dc77571462d
+CHECK ML-DSA-87                                            PASS
+CHECK ML-DSA-87 tampered-signature rejected                PASS
+CHECK ML-DSA-87 wrong-key rejected                         PASS
+CHECK ML-DSA-87 tampered-message rejected                  PASS
+CHECK ML-DSA-87 truncated-signature rejected               PASS
+CHECK ML-DSA-87 zero-signature rejected                    PASS
+BENCH kem ML-KEM-512   pk=800 sk=1632 ct=768 ss=32 iters=500 keygen_us=8.0 encaps_us=9.0 decaps_us=12.2 ct_sha256=5c827394b2809dbb4b7a8c72bba38f8c89bfd60346806bb136847eee18918c2d
+CHECK ML-KEM-512 shared-secret agreement                   PASS
+CHECK ML-KEM-512 tampered-ciphertext implicit rejection    PASS
+CHECK ML-KEM-512 wrong-key implicit rejection              PASS
+CHECK ML-KEM-512 zero-ciphertext implicit rejection        PASS
+BENCH kem ML-KEM-768   pk=1184 sk=2400 ct=1088 ss=32 iters=500 keygen_us=13.6 encaps_us=14.2 decaps_us=19.0 ct_sha256=dbbd3b0fcd4960d6122c79cc2c46bb04b5bbdcb0857336fc6400620cc3a40194
+CHECK ML-KEM-768 shared-secret agreement                   PASS
+CHECK ML-KEM-768 tampered-ciphertext implicit rejection    PASS
+CHECK ML-KEM-768 wrong-key implicit rejection              PASS
+CHECK ML-KEM-768 zero-ciphertext implicit rejection        PASS
+BENCH kem ML-KEM-1024  pk=1568 sk=3168 ct=1568 ss=32 iters=200 keygen_us=18.7 encaps_us=19.4 decaps_us=25.6 ct_sha256=c7eb11de160f50d96f2004d65aa50c77f623c14775a2d2bd92b66fba66a51ce9
+CHECK ML-KEM-1024 shared-secret agreement                  PASS
+CHECK ML-KEM-1024 tampered-ciphertext implicit rejection   PASS
+CHECK ML-KEM-1024 wrong-key implicit rejection             PASS
+CHECK ML-KEM-1024 zero-ciphertext implicit rejection       PASS
+HYBRID sig envelope_bytes=3383 legacy_ed25519_sig=64 overhead_vs_legacy=52.9x envelope_sha256=9f5b76a7a966073c44c1c738d39c88997623705d3a2f2eae5248f2b90e88606f
+CHECK hybrid-sig valid envelope accepted                   PASS
+CHECK hybrid-sig tampered classical part rejected          PASS
+CHECK hybrid-sig tampered PQ part rejected                 PASS
+CHECK hybrid-sig downgrade mask classical-only rejected    PASS
+CHECK hybrid-sig downgrade mask PQ-only rejected           PASS
+CHECK hybrid-sig legacy version byte rejected              PASS
+CHECK hybrid-sig truncated envelope rejected               PASS
+CHECK hybrid-sig legacy-only 64B signature rejected (compat gate) PASS
+CHECK hybrid-sig malformed length field rejected           PASS
+HYBRID kem x25519_pub=32 mlkem768_pk=1184 ct=1088 combined_ss_sha256=4dd17a5c6570a90b96f34665957dc4f02a3b0343771bf871a235df453eed0a8a
+CHECK hybrid-kem combined secret agreement                 PASS
+CHECK hybrid-kem classical part contributes (zeroing changes secret) PASS
+CHECK hybrid-kem PQ part contributes (zeroing changes secret) PASS
+CHECK hybrid-kem tampered PQ ciphertext changes secret     PASS
+RESULT checks=43 fails=0 ALL PASS

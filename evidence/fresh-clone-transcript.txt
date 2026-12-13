@@ -1,0 +1,23 @@
+$ git clone <pack-repo> qmr-clone && cd qmr-clone
+$ sha256sum -c SHA256SUMS
+.github/workflows/ci.yml: OK
+README.md: OK
+docs/assessment.md: OK
+docs/claim-index.md: OK
+docs/findings.md: OK
+evidence/fresh-clone-transcript.txt: OK
+evidence/harness-output.txt: OK
+evidence/inventory.json: OK
+tools/harness.c: OK
+tools/inventory.py: OK
+tools/run_harness.sh: OK
+$ sha256sum SHA256SUMS
+9cc33f8ceb3b55ddf3dcd2ce07403b837faf4a6531e29af8153f889ef0c02278  SHA256SUMS
+$ python3 tools/inventory.py --root <postfiatd@0085a1ff885d6a446369cf73a4430f75af22be55> --out /tmp/inventory.json
+files_scanned=1383 total_entries=4395 counts={'kem': 0, 'signature': 1721, 'key_exchange': 71, 'storage': 594, 'versioning': 2009}
+inventory matches pinned source (excluding files_scanned): True
+$ sh tools/run_harness.sh  (liboqs 0.16.0 local build)
+harness exit=0
+RESULT checks=43 fails=0 ALL PASS
+harness digests identical to recorded output
+harness non-BENCH output identical (timings vary)
